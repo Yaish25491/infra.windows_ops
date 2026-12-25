@@ -46,10 +46,10 @@ controller_templates:
       profile_name: Windows Server STIG
       framework: DISA_STIG
       scanner: scc
-      certification_status: certified
-      certification_authority: NIST SCAP 1.2
-      scc_certification_status: certified
-      scc_certification_authority: NIST SCAP 1.2
+      certification_status: uncertified
+      certification_authority: ""
+      scc_certification_status: uncertified
+      scc_certification_authority: ""
       compliance_target_hosts: all:!localhost:!127.0.0.1
       platform_spec:
         os_family:

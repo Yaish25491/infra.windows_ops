@@ -21,8 +21,8 @@ EXPECTED = {
         "framework": "DISA_STIG",
         "scanner": "scc",
         "cis_level": None,
-        "certification_status": "certified",
-        "certification_authority": "NIST SCAP 1.2",
+        "certification_status": "uncertified",
+        "certification_authority": "",
         "ask_variables": False,
     },
     "compliance_cis_l1": {
@@ -245,9 +245,8 @@ def validate_template(setup, expected, directory):
             "STIG template must not define CIS variables",
         )
         require(
-            extra.get("scc_certification_status") == "certified"
-            and extra.get("scc_certification_authority")
-            == "NIST SCAP 1.2",
+            extra.get("scc_certification_status") == "uncertified"
+            and extra.get("scc_certification_authority") == "",
             "STIG report certification variables are incorrect",
         )
     else:
@@ -273,12 +272,31 @@ def validate_template(setup, expected, directory):
         )
 
 
+def validate_execution_environment_definition(pattern, expected, directory):
+    definition = load_yaml(pattern / "exec_env" / "execution-environment.yml")
+    steps = definition.get("additional_build_steps", {})
+    final_steps = steps.get("append_final", [])
+    expected_profile = directory.replace("compliance_", "").replace("_", "-")
+    profile_label = f'LABEL io.redhat.windows-ops-profile="{expected_profile}"'
+    profile_env = f"ENV WINDOWS_OPS_PROFILE={expected_profile}"
+    require(
+        profile_label in final_steps and profile_env in final_steps,
+        f"{directory} execution environment must be profile-specific",
+    )
+    if directory == "compliance_stig":
+        require(
+            any("unzip" in step and "zipinfo" in step for step in final_steps),
+            "STIG execution environment must validate unzip and zipinfo",
+        )
+
+
 def validate_pattern(root, directory, expected):
     pattern = root / "extensions" / "patterns" / directory
     setup = load_yaml(pattern / "setup.yml")
 
     validate_labels(setup, expected, directory)
     validate_environment(setup, expected, directory)
+    validate_execution_environment_definition(pattern, expected, directory)
     validate_project(setup, directory)
     validate_template(setup, expected, directory)
 

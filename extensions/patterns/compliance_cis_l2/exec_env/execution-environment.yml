@@ -13,3 +13,7 @@ dependencies:
     package_pip: ansible-core>=2.18.0
   ansible_runner:
     package_pip: ansible-runner
+additional_build_steps:
+  append_final:
+    - LABEL io.redhat.windows-ops-profile="cis-l2"
+    - ENV WINDOWS_OPS_PROFILE=cis-l2
