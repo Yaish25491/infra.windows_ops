@@ -45,6 +45,8 @@ controller_templates:
     project: Windows Compliance / Project
     execution_environment: apd-ee-25-windows-cis-l2
     use_fact_cache: true
+    survey_enabled: true
+    survey_spec: "{{ lookup('file', pattern.path.replace('setup.yml', '') + 'template_surveys/compliance_cis_l2.yml') | from_yaml }}"
     extra_vars:
       profile_name: Windows Server CIS Level 2 Member Server
       framework: CIS_BENCHMARK

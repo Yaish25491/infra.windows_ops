@@ -24,6 +24,15 @@ EXPECTED = {
         "certification_status": "uncertified",
         "certification_authority": "",
         "ask_variables": False,
+        "survey_variables": [
+            "compliance_target_hosts",
+            "scc_evidence_dir",
+            "scc_offline",
+            "scc_bundle_path",
+            "backstage_api_url",
+            "scan_id",
+            "ingest_token",
+        ],
     },
     "compliance_cis_l1": {
         "template": "Windows Compliance / CIS Level 1 Assessment",
@@ -42,6 +51,13 @@ EXPECTED = {
         "certification_status": "uncertified",
         "certification_authority": "",
         "ask_variables": True,
+        "survey_variables": [
+            "compliance_target_hosts",
+            "cis_evidence_dir",
+            "backstage_api_url",
+            "scan_id",
+            "ingest_token",
+        ],
     },
     "compliance_cis_l2": {
         "template": "Windows Compliance / CIS Level 2 Assessment",
@@ -60,6 +76,13 @@ EXPECTED = {
         "certification_status": "uncertified",
         "certification_authority": "",
         "ask_variables": True,
+        "survey_variables": [
+            "compliance_target_hosts",
+            "cis_evidence_dir",
+            "backstage_api_url",
+            "scan_id",
+            "ingest_token",
+        ],
     },
 }
 
@@ -290,6 +313,39 @@ def validate_execution_environment_definition(pattern, expected, directory):
         )
 
 
+def validate_survey(setup, pattern, expected, directory):
+    template = require_one(
+        setup.get("controller_templates", []),
+        f"{directory} must define one job template",
+    )
+    require(
+        template.get("survey_enabled") is True,
+        f"{directory} must enable its assessment survey",
+    )
+    survey_name = f"{directory}.yml"
+    survey_expression = template.get("survey_spec", "")
+    require(
+        survey_name in survey_expression,
+        f"{directory} must reference {survey_name}",
+    )
+
+    survey = load_yaml(pattern / "template_surveys" / survey_name)
+    variables = [question.get("variable") for question in survey.get("spec", [])]
+    require(
+        variables == expected["survey_variables"],
+        f"{directory} survey variables are incorrect",
+    )
+    require(
+        all(
+            question.get("required") is True
+            for question in survey.get("spec", [])
+            if question.get("variable")
+            in {"compliance_target_hosts", "scc_evidence_dir", "cis_evidence_dir"}
+        ),
+        f"{directory} mandatory survey inputs must be required",
+    )
+
+
 def validate_pattern(root, directory, expected):
     pattern = root / "extensions" / "patterns" / directory
     setup = load_yaml(pattern / "setup.yml")
@@ -297,6 +353,7 @@ def validate_pattern(root, directory, expected):
     validate_labels(setup, expected, directory)
     validate_environment(setup, expected, directory)
     validate_execution_environment_definition(pattern, expected, directory)
+    validate_survey(setup, pattern, expected, directory)
     validate_project(setup, directory)
     validate_template(setup, expected, directory)
 

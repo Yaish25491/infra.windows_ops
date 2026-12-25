@@ -6,3 +6,6 @@ needs/file/extensions/patterns/compliance_cis_l2/setup.yml
 needs/file/extensions/patterns/compliance_stig/exec_env/execution-environment.yml
 needs/file/extensions/patterns/compliance_cis_l1/exec_env/execution-environment.yml
 needs/file/extensions/patterns/compliance_cis_l2/exec_env/execution-environment.yml
+needs/file/extensions/patterns/compliance_stig/template_surveys/compliance_stig.yml
+needs/file/extensions/patterns/compliance_cis_l1/template_surveys/compliance_cis_l1.yml
+needs/file/extensions/patterns/compliance_cis_l2/template_surveys/compliance_cis_l2.yml
