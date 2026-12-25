@@ -10,7 +10,7 @@ controller_labels:
 controller_execution_environments:
   - name: apd-ee-25-windows-cis-l2
     description: Windows CIS Level 2 Member Server execution environment.
-    image: quay.io/redhat-cop/apd-ee-25-windows-cis-l2:latest
+    image: quay.io/hyaish/windows-ops-qual@sha256:1eae7e388b7aa73ae6eabd8fcaecc7934dce3d200248b8dbabece6bd82fc5a1f
     pull: always
 
 controller_projects:
@@ -19,12 +19,12 @@ controller_projects:
       Project for Windows STIG, CIS Level 1 and CIS Level 2 compliance
       assessment, normalization and reporting workflows.
     organization: "{{ organization | default('Default') }}"
-    scm_branch: main
+    scm_branch: aap-qualification-2026-12-25
     scm_clean: 'no'
     scm_delete_on_update: 'no'
     scm_type: git
     scm_update_on_launch: 'yes'
-    scm_url: https://github.com/redhat-cop/infra.windows_ops.git
+    scm_url: https://github.com/Yaish25491/infra.windows_ops.git
     credential: "{{ credential | default(omit, true) }}"
 
 controller_templates:

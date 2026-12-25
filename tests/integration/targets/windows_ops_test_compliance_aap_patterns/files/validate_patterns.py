@@ -11,7 +11,7 @@ EXPECTED = {
         "template": "Windows Compliance / STIG Assessment",
         "playbook": "playbooks/run_scc.yml",
         "environment": "apd-ee-25-windows-stig",
-        "image": "quay.io/redhat-cop/apd-ee-25-windows-stig:latest",
+        "image": "quay.io/hyaish/windows-ops-qual@sha256:bc11e331c4c078a06afe71ded8d600c074d20f0bd9a59add1badd551751ef0b7",
         "labels": [
             "infra.windows_ops",
             "compliance_pattern",
@@ -29,7 +29,7 @@ EXPECTED = {
         "template": "Windows Compliance / CIS Level 1 Assessment",
         "playbook": "playbooks/run_cis.yml",
         "environment": "apd-ee-25-windows-cis-l1",
-        "image": "quay.io/redhat-cop/apd-ee-25-windows-cis-l1:latest",
+        "image": "quay.io/hyaish/windows-ops-qual@sha256:bb1bb578aa6d25aede55d3bf17d87527e90422fb9e2d7b81558a1c612a8ffef0",
         "labels": [
             "infra.windows_ops",
             "compliance_pattern",
@@ -47,7 +47,7 @@ EXPECTED = {
         "template": "Windows Compliance / CIS Level 2 Assessment",
         "playbook": "playbooks/run_cis.yml",
         "environment": "apd-ee-25-windows-cis-l2",
-        "image": "quay.io/redhat-cop/apd-ee-25-windows-cis-l2:latest",
+        "image": "quay.io/hyaish/windows-ops-qual@sha256:1eae7e388b7aa73ae6eabd8fcaecc7934dce3d200248b8dbabece6bd82fc5a1f",
         "labels": [
             "infra.windows_ops",
             "compliance_pattern",
@@ -64,7 +64,7 @@ EXPECTED = {
 }
 
 PROJECT = "Windows Compliance / Project"
-REPOSITORY = "https://github.com/redhat-cop/infra.windows_ops.git"
+REPOSITORY = "https://github.com/Yaish25491/infra.windows_ops.git"
 TARGET_HOSTS = "all:!localhost:!127.0.0.1"
 ORGANIZATION = "{{ organization | default('Default') }}"
 CREDENTIAL = "{{ credential | default(omit, true) }}"
@@ -134,7 +134,7 @@ def validate_project(setup, directory):
         f"{directory} project organization is incorrect",
     )
     require(
-        project.get("scm_branch") == "main",
+        project.get("scm_branch") == "aap-qualification-2026-12-25",
         f"{directory} project branch is incorrect",
     )
     require(
